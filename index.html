@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Aura Lash Atelier</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#070707;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND BLURS */
+
+.bg-blur1,
+.bg-blur2{
+position:fixed;
+border-radius:50%;
+filter:blur(120px);
+z-index:-1;
+opacity:0.25;
+}
+
+.bg-blur1{
+width:300px;
+height:300px;
+background:#ff4fa2;
+top:-120px;
+left:-100px;
+}
+
+.bg-blur2{
+width:350px;
+height:350px;
+background:#ff9acb;
+bottom:-100px;
+right:-100px;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:20px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:1200px;
+padding:16px 28px;
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border:1px solid rgba(255,255,255,0.08);
+border-radius:30px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+font-size:1.4rem;
+font-weight:800;
+letter-spacing:1px;
+}
+
+.logo span{
+color:#ff4fa2;
+}
+
+.nav-links{
+display:flex;
+gap:25px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#ff4fa2;
+}
+
+/* HERO */
+
+.hero{
+position:relative;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+text-align:center;
+}
+
+.hero video{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+pointer-events:none;
+animation:zoomVideo 18s ease-in-out infinite alternate;
+}
+
+@keyframes zoomVideo{
+
+0%{
+transform:scale(1);
+}
+
+100%{
+transform:scale(1.12);
+}
+
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:
+linear-gradient(
+to bottom,
+rgba(0,0,0,0.35),
+rgba(0,0,0,0.8)
+);
+}
+
+.hero::after{
+content:'';
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+height:180px;
+background:linear-gradient(
+to bottom,
+transparent,
+#070707
+);
+z-index:1;
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+padding:20px;
+animation:fadeUp 1.2s ease;
+}
+
+.hero-content h1{
+font-size:6rem;
+line-height:0.9;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.hero-content h1 span{
+color:#ff4fa2;
+}
+
+.hero-content p{
+max-width:650px;
+margin:auto;
+font-size:1.1rem;
+color:#ddd;
+margin-bottom:35px;
+line-height:1.7;
+}
+
+.hero-buttons{
+display:flex;
+justify-content:center;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:17px 34px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+font-weight:600;
+cursor:pointer;
+transition:0.4s;
+text-decoration:none;
+}
+
+.primary{
+background:#ff4fa2;
+color:white;
+box-shadow:0 15px 35px rgba(255,79,162,0.35);
+}
+
+.primary:hover{
+transform:translateY(-6px) scale(1.03);
+}
+
+.secondary{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+color:white;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.secondary:hover{
+background:#ff4fa2;
+}
+
+/* SECTIONS */
+
+section{
+padding:110px 8%;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:70px;
+font-weight:800;
+}
+
+.section-title span{
+color:#ff4fa2;
+}
+
+/* SERVICES */
+
+.services{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:35px;
+}
+
+.service-card{
+position:relative;
+height:500px;
+border-radius:40px;
+overflow:hidden;
+transition:0.5s;
+cursor:pointer;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.service-card:hover{
+transform:translateY(-10px);
+}
+
+.service-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.7s;
+}
+
+.service-card:hover img{
+transform:scale(1.08);
+}
+
+.card-overlay{
+position:absolute;
+inset:0;
+background:linear-gradient(
+to top,
+rgba(0,0,0,0.85),
+rgba(0,0,0,0.1)
+);
+padding:35px;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+}
+
+.price-tag{
+position:absolute;
+top:25px;
+right:25px;
+background:#ff4fa2;
+padding:12px 20px;
+border-radius:50px;
+font-weight:700;
+box-shadow:0 10px 30px rgba(255,79,162,0.3);
+}
+
+.card-overlay h3{
+font-size:2.2rem;
+margin-bottom:10px;
+}
+
+.card-overlay p{
+color:#ddd;
+line-height:1.6;
+margin-bottom:25px;
+}
+
+.book-btn{
+padding:15px;
+border:none;
+border-radius:18px;
+background:white;
+color:#111;
+font-weight:700;
+cursor:pointer;
+transition:0.4s;
+font-size:1rem;
+}
+
+.book-btn:hover{
+background:#ff4fa2;
+color:white;
+}
+
+/* REELS */
+
+.reels{
+display:flex;
+gap:25px;
+overflow-x:auto;
+scrollbar-width:none;
+padding-bottom:10px;
+}
+
+.reels::-webkit-scrollbar{
+display:none;
+}
+
+.reel{
+min-width:270px;
+height:500px;
+border-radius:35px;
+overflow:hidden;
+position:relative;
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+.reel video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+/* CONTACT */
+
+.contact-box{
+background:rgba(255,255,255,0.06);
+backdrop-filter:blur(20px);
+padding:45px;
+border-radius:40px;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.contact-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+}
+
+.contact-info h3{
+font-size:2rem;
+margin-bottom:30px;
+}
+
+.contact-item{
+display:flex;
+align-items:center;
+gap:16px;
+padding:18px;
+background:rgba(255,255,255,0.04);
+border-radius:24px;
+margin-bottom:18px;
+transition:0.4s;
+}
+
+.contact-item:hover{
+background:rgba(255,255,255,0.08);
+transform:translateX(5px);
+}
+
+.contact-item img{
+width:24px;
+height:24px;
+object-fit:contain;
+}
+
+.contact-item a{
+color:#ff9acb;
+text-decoration:none;
+}
+
+.socials{
+display:flex;
+gap:18px;
+margin-top:30px;
+}
+
+.social-btn{
+width:70px;
+height:70px;
+border-radius:24px;
+background:rgba(255,255,255,0.06);
+display:flex;
+justify-content:center;
+align-items:center;
+transition:0.4s;
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.social-btn:hover{
+background:#ff4fa2;
+transform:translateY(-8px);
+}
+
+.social-btn img{
+width:32px;
+height:32px;
+object-fit:contain;
+}
+
+.map{
+overflow:hidden;
+border-radius:30px;
+}
+
+.map iframe{
+width:100%;
+height:100%;
+min-height:420px;
+border:none;
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.75);
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+z-index:3000;
+}
+
+.modal-content{
+background:#111;
+width:100%;
+max-width:520px;
+padding:40px;
+border-radius:40px;
+position:relative;
+animation:fadeUp 0.5s ease;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:25px;
+font-size:1.7rem;
+cursor:pointer;
+}
+
+.modal-content h2{
+margin-bottom:30px;
+font-size:2rem;
+}
+
+.form-group{
+margin-bottom:18px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+width:100%;
+padding:18px;
+background:#1c1c1c;
+border:none;
+border-radius:18px;
+color:white;
+font-size:1rem;
+outline:none;
+}
+
+.submit-btn{
+width:100%;
+padding:18px;
+border:none;
+border-radius:20px;
+background:#ff4fa2;
+color:white;
+font-size:1rem;
+font-weight:700;
+cursor:pointer;
+transition:0.4s;
+}
+
+.submit-btn:hover{
+transform:translateY(-4px);
+}
+
+/* WHATSAPP FLOAT */
+
+.whatsapp{
+position:fixed;
+right:25px;
+bottom:25px;
+width:75px;
+height:75px;
+border-radius:50%;
+background:#25D366;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:2000;
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+animation:float 2s infinite;
+}
+
+.whatsapp img{
+width:36px;
+height:36px;
+}
+
+/* FOOTER */
+
+footer{
+padding:45px;
+text-align:center;
+color:#999;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.hero-content h1{
+font-size:3.3rem;
+}
+
+.section-title{
+font-size:2.3rem;
+}
+
+.contact-grid{
+grid-template-columns:1fr;
+}
+
+.nav-links{
+display:none;
+}
+
+.hero-content p{
+font-size:1rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-blur1"></div>
+<div class="bg-blur2"></div>
+
+<!-- NAV -->
+
+<nav>
+
+<div class="logo">
+AURA <span>LASH</span>
+</div>
+
+<div class="nav-links">
+<a href="#services">Sets</a>
+<a href="#reels">Reels</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<video autoplay muted loop playsinline preload="auto">
+<source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="hero-content">
+
+<h1>
+LUXURY <span>LASHES</span>
+</h1>
+
+<p>
+Precision lash artistry tailored to elevate your beauty and confidence with flawless custom lash sets.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn primary" onclick="openBooking()">
+Book Appointment
+</button>
+
+<a href="#services" class="btn secondary">
+Explore Sets
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+
+<h2 class="section-title">
+Our <span>Sets</span>
+</h2>
+
+<div class="services">
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200&auto=format&fit=crop">
+
+<div class="price-tag">
+GH₵50
+</div>
+
+<div class="card-overlay">
+
+<h3>Wispy</h3>
+
+<p>
+Soft fluffy dramatic lashes with a luxury finish.
+</p>
+
+<button class="book-btn" onclick="openBooking('Wispy')">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1200&auto=format&fit=crop">
+
+<div class="price-tag">
+GH₵50
+</div>
+
+<div class="card-overlay">
+
+<h3>Hybrid</h3>
+
+<p>
+Natural volume blend for a clean glamorous look.
+</p>
+
+<button class="book-btn" onclick="openBooking('Hybrid')">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+<div class="service-card">
+
+<img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=1200&auto=format&fit=crop">
+
+<div class="price-tag">
+GH₵50
+</div>
+
+<div class="card-overlay">
+
+<h3>Volume</h3>
+
+<p>
+Bold lashes designed for maximum elegance.
+</p>
+
+<button class="book-btn" onclick="openBooking('Volume')">
+Book Now
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REELS -->
+
+<section id="reels">
+
+<h2 class="section-title">
+Beauty <span>Reels</span>
+</h2>
+
+<div class="reels">
+
+<div class="reel">
+<video autoplay muted loop playsinline>
+<source src="reel.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="reel">
+<video autoplay muted loop playsinline>
+<source src="reel.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="reel">
+<video autoplay muted loop playsinline>
+<source src="reel.mp4" type="video/mp4">
+</video>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<h2 class="section-title">
+Get In <span>Touch</span>
+</h2>
+
+<div class="contact-box">
+
+<div class="contact-grid">
+
+<div class="contact-info">
+
+<h3>Contact Info</h3>
+
+<div class="contact-item">
+<img src="call.png">
+<div>
+<p>Call Us</p>
+<strong>0599 648 321</strong>
+</div>
+</div>
+
+<div class="contact-item">
+<img src="whatsapp.png">
+<div>
+<p>WhatsApp</p>
+<a href="https://wa.me/233536263639">
+0536 263 639
+</a>
+</div>
+</div>
+
+<div class="contact-item">
+<img src="location.png">
+<div>
+<p>Location</p>
+<strong>Anarosa Hostel, Kotei</strong>
+</div>
+</div>
+
+<div class="socials">
+
+<a class="social-btn"
+href="https://instagram.com"
+target="_blank">
+
+<img src="instagram.png">
+
+</a>
+
+<a class="social-btn"
+href="https://snapchat.com/add/abena-5380"
+target="_blank">
+
+<img src="snapchat.png">
+
+</a>
+
+<a class="social-btn"
+href="https://wa.me/233536263639"
+target="_blank">
+
+<img src="whatsapp.png">
+
+</a>
+
+</div>
+
+</div>
+
+<div class="map">
+
+<iframe
+src="https://maps.google.com/maps?q=Kotei&t=&z=13&ie=UTF8&iwloc=&output=embed">
+</iframe>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+© 2026 Aura Lash Atelier
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+
+<a class="whatsapp"
+href="https://wa.me/233536263639">
+
+<img src="whatsapp.png">
+
+</a>
+
+<!-- BOOKING MODAL -->
+
+<div class="modal" id="bookingModal">
+
+<div class="modal-content">
+
+<div class="close" onclick="closeBooking()">
+✕
+</div>
+
+<h2>Book Appointment</h2>
+
+<div class="form-group">
+<input type="text" id="name" placeholder="Your Name">
+</div>
+
+<div class="form-group">
+<input type="tel" id="phone" placeholder="Phone Number">
+</div>
+
+<div class="form-group">
+<select id="set">
+<option>Wispy</option>
+<option>Hybrid</option>
+<option>Classic</option>
+<option>Volume</option>
+<option>Cat Eye</option>
+<option>Fairy Set</option>
+</select>
+</div>
+
+<div class="form-group">
+<input type="date" id="date">
+</div>
+
+<div class="form-group">
+<input type="time" id="time">
+</div>
+
+<div class="form-group">
+<textarea id="notes" rows="4" placeholder="Extra notes..."></textarea>
+</div>
+
+<button class="submit-btn" onclick="sendBooking()">
+Send Booking
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const modal = document.getElementById('bookingModal');
+
+function openBooking(setName){
+
+modal.style.display = 'flex';
+
+if(setName){
+document.getElementById('set').value = setName;
+}
+
+}
+
+function closeBooking(){
+modal.style.display = 'none';
+}
+
+window.onclick = function(e){
+
+if(e.target == modal){
+modal.style.display = 'none';
+}
+
+}
+
+function sendBooking(){
+
+const name = document.getElementById('name').value;
+const phone = document.getElementById('phone').value;
+const set = document.getElementById('set').value;
+const date = document.getElementById('date').value;
+const time = document.getElementById('time').value;
+const notes = document.getElementById('notes').value;
+
+const message =
+`Hello Aura Lash Atelier ✨
+
+Booking Request:
+
+Name: ${name}
+Phone: ${phone}
+Set: ${set}
+Date: ${date}
+Time: ${time}
+
+Notes:
+${notes}`;
+
+const whatsappURL =
+`https://wa.me/233536263639?text=${encodeURIComponent(message)}`;
+
+window.open(whatsappURL, '_blank');
+
+}
+
+</script>
+
+</body>
+</html>
